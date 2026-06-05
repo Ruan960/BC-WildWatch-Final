@@ -9,6 +9,7 @@ dotenv.config();
 const authRoutes = require("./routes/authRoutes");
 const reportRoutes = require("./routes/reportRoutes");
 const adminRoutes = require("./routes/adminRoutes");
+const scannerRoutes = require("./routes/scannerRoutes");
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/reports", reportRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/powerbi", powerBiRoutes);
+app.use("/api", scannerRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
